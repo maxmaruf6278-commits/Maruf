@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ঈদ মোবারক ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+/* FIX EMOJI DISPLAY */
+.emoji{
+font-family:
+"Apple Color Emoji",
+"Segoe UI Emoji",
+"Noto Color Emoji",
+sans-serif;
+}
+
+html,body{
+height:100%;
+overflow:hidden;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:16px;
+background:radial-gradient(circle at top,#0b1b3a,#020617 70%);
+color:white;
+position:relative;
+}
+
+/* BACKGROUND */
+.bg{
+position:fixed;
+inset:0;
+z-index:0;
+overflow:hidden;
+}
+
+/* STARS */
+.bg::after{
+content:"";
+position:absolute;
+inset:0;
+background-image:radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 1px);
+background-size:28px 28px;
+animation:stars 25s linear infinite;
+opacity:0.35;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-200px);}
+}
+
+/* MOON */
+.moon{
+position:absolute;
+top:6%;
+right:6%;
+font-size:70px;
+filter:drop-shadow(0 0 25px #ffd700);
+}
+
+/* MOSQUE */
+.mosque{
+position:absolute;
+bottom:-15px;
+width:100%;
+text-align:center;
+font-size:110px;
+opacity:0.10;
+}
+
+/* GLOW */
+.glow{
+position:absolute;
+width:280px;
+height:280px;
+background:#ffd70025;
+border-radius:50%;
+filter:blur(100px);
+top:18%;
+left:50%;
+transform:translateX(-50%);
+animation:pulse 5s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:translateX(-50%) scale(1);}
+to{transform:translateX(-50%) scale(1.15);}
+}
+
+/* FIREWORKS */
+#fireworks{
+position:fixed;
+inset:0;
+z-index:1;
+pointer-events:none;
+}
+
+/* CARD (MOBILE OPTIMIZED) */
+.card{
+position:relative;
+z-index:10;
+width:100%;
+max-width:380px;
+
+background:rgba(255,255,255,0.07);
+backdrop-filter:blur(18px);
+
+border-radius:22px;
+padding:18px 14px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,0.10);
+box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+/* TITLE */
+h1{
+font-size:24px;
+margin:8px 0;
+background:linear-gradient(135deg,#ffd700,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* SUBTITLE */
+.subtitle{
+font-size:13px;
+color:#cfd8ea;
+margin-bottom:10px;
+}
+
+/* MESSAGE */
+.message{
+background:rgba(255,255,255,0.05);
+padding:12px;
+border-radius:14px;
+font-size:12px;
+line-height:1.6;
+margin-bottom:10px;
+}
+
+/* BUTTONS */
+button{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:none;
+border-radius:12px;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:active{
+transform:scale(0.97);
+}
+
+.love{
+background:linear-gradient(135deg,#ff4d8d,#ff7eb3);
+color:white;
+}
+
+.salami{
+background:linear-gradient(135deg,#ffd700,#ffb700);
+color:#111;
+}
+
+/* POPUP */
+.popup{
+display:none;
+margin-top:10px;
+padding:12px;
+border-radius:12px;
+background:rgba(255,255,255,0.06);
+animation:fade 0.3s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(8px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.money{
+font-size:30px;
+margin:6px 0;
+}
+
+/* MOBILE FIX EXTRA */
+@media(max-width:420px){
+body{
+align-items:flex-start;
+padding-top:22px;
+}
+.card{
+border-radius:18px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="bg">
+<div class="moon emoji">🌙</div>
+<div class="mosque emoji">🕌</div>
+<div class="glow"></div>
+</div>
+
+<div class="card">
+
+<h1 class="emoji">ঈদ মোবারক ❤️</h1>
+
+<p class="subtitle emoji">আমার প্রিয় বউ জান 💖</p>
+
+<div class="message emoji">
+তুমি আমার জীবনের সবচেয়ে বড় সুখ 🫠💖<br><br>
+এই ঈদ তোমার জন্য আরও সুন্দর হোক 🌸
+</div>
+
+<button class="love emoji" onclick="showLove()">ভালোবাসার বার্তা 💌</button>
+<button class="salami emoji" onclick="showSalami()">ঈদের সালামি 💸</button>
+
+<div class="popup emoji" id="loveBox">
+💖 তুমি আমার চিরদিনের শান্তি 🫠❤️
+</div>
+
+<div class="popup emoji" id="salamiBox">
+<div class="money emoji">৳ নাই</div>
+টাকা নাই গো...<br>
+কিন্তু তোমাকে আমাক দিছি তোহ🫠💖
+</div>
+
+</div>
+
+<script>
+
+/* POPUPS */
+function showLove(){
+document.getElementById('loveBox').style.display='block';
+triggerFireworks();
+}
+
+function showSalami(){
+document.getElementById('salamiBox').style.display='block';
+triggerFireworks();
+}
+
+/* FIREWORKS (OPTIMIZED FOR MOBILE) */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+
+let particles=[];
+
+function createFirework(x,y){
+for(let i=0;i<30;i++){
+particles.push({
+x,
+y,
+angle:Math.random()*Math.PI*2,
+speed:Math.random()*3+1.5,
+alpha:1,
+radius:2,
+color:`hsl(${Math.random()*360},100%,60%)`
+});
+}
+}
+
+function triggerFireworks(){
+for(let i=0;i<2;i++){
+setTimeout(()=>{
+createFirework(
+Math.random()*canvas.width,
+Math.random()*canvas.height/2
+);
+}, i*250);
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+p.x += Math.cos(p.angle)*p.speed;
+p.y += Math.sin(p.angle)*p.speed;
+p.alpha -= 0.018;
+
+ctx.globalAlpha=p.alpha;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+ctx.fillStyle=p.color;
+ctx.fill();
+
+if(p.alpha<=0){
+particles.splice(i,1);
+}
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize",resize);
+
+</script>
+
+</body>
+</html>
